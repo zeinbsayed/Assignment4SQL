@@ -1,0 +1,50 @@
+///////////creating database and tables in workbench/////////////
+
+
+create database customerTransaction;
+use customerTransaction;
+
+
+//////////create visits table///////////////////////////
+create table visits (
+visit_id int primary key auto_increment,
+customer_id int); 
+
+/////////////insert data into visits table///////////////////////////
+insert into visits(customer_id) values (23),(9),(30),(54),(96),(54),(54);
+
+
+/////////////////create transaction table/////////////////////////
+create table transactions (
+transaction_id int primary key ,
+visit_id int,
+amount int,
+constraint fk_transctionVisits foreign key(visit_id) references visits(visit_id)  ); 
+
+//////////////insert data into transaction table///////////////////////////////
+insert into transactions (transaction_id,visit_id,amount) values
+(2,5,310),
+(3,5,300)
+,(9,5,200),
+(12,1,910),
+(13,2,970);
+
+
+
+//////////////////selectQuery///////////////////////
+select v.customer_id ,count(*) as count_no_trans  
+from visits v  left join transactions t 
+on v.visit_id=t.visit_id 
+where t.transaction_id is null
+group by v.customer_id;
+
+
+
+///////code on leetcode/////////////////
+# Write your MySQL query statement below
+select v.customer_id ,count(*) as count_no_trans  
+from visits v  left join transactions t 
+on v.visit_id=t.visit_id 
+where t.transaction_id is null
+group by v.customer_id;
+///////////////////////////////////////
